@@ -10,7 +10,7 @@ namespace LODSettings;
 [BepInPlugin(MyGUID, PluginName, VersionString)]
 public class LODSettingsPlugin : BasePlugin
 {
-    private const string MyGUID = "com.cabeca143.LODSettings";
+    private const string MyGUID = "com.cabeca1143.LODSettings";
     private const string PluginName = "LODSettings";
     private const string VersionString = "1.0.0";
 

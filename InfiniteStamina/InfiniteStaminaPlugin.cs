@@ -8,7 +8,7 @@ namespace InfiniteStamina;
 [BepInPlugin(MyGUID, PluginName, VersionString)]
 public class InfiniteStaminaPlugin : BasePlugin
 {
-    private const string MyGUID = "com.cabeca143.InfiniteStamina";
+    private const string MyGUID = "com.cabeca1143.InfiniteStamina";
     private const string PluginName = "InfiniteStamina";
     private const string VersionString = "1.0.0";
 
