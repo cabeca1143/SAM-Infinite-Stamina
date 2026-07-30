@@ -1,22 +1,25 @@
-﻿using BepInEx;
+using BepInEx;
+using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 
 namespace InfiniteStamina;
 
 [BepInPlugin(MyGUID, PluginName, VersionString)]
-public class InfiniteStaminaPlugin : BaseUnityPlugin
+public class InfiniteStaminaPlugin : BasePlugin
 {
     private const string MyGUID = "com.cabeca143.InfiniteStamina";
     private const string PluginName = "InfiniteStamina";
     private const string VersionString = "1.0.0";
 
-    private static readonly Harmony Harmony = new(MyGUID);
+    internal static ManualLogSource Logger;
 
-    private void Awake()
+    public override void Load()
     {
-        Logger.LogInfo($"Loading {PluginName}...");
-        Harmony.PatchAll(typeof(InfiniteStaminaPlugin));
-        Logger.LogInfo($"{PluginName} loaded!");
+        Logger = Log;
+        Logger.LogInfo($"Patching Stamina...");
+        Harmony.CreateAndPatchAll(typeof(InfiniteStaminaPlugin));
+        Logger.LogInfo($"Done!");
     }
 
     [HarmonyPatch(typeof(PlayerManager), "FixedUpdate")]
